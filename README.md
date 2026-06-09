@@ -7,7 +7,6 @@
 
 <br>
 
-MVrc is a Vim configuration built with one goal:
 
 Make Vim feel simple, clean, and welcoming again.
 
@@ -58,25 +57,6 @@ That’s it.
 No plugin installation.
 No setup scripts.
 No ritual sacrifices.
-
----
-
-## Why MVrc Exists
-
-Trying to build the “perfect Vim setup” often leads to:
-
-* Endless plugin searching
-* Dependency issues
-* Broken configs after updates
-* A config so complex you’re afraid to touch it
-
-And eventually… giving up.
-
-So here’s a radical idea:
-
-What if everything worked using only standard Vim9script?
-
-MVrc was born from that idea.
 
 ---
 
@@ -335,22 +315,3 @@ Ctrl + w + ↓
 * git
 * python3
 
----
-
-## 🤍 MVrc Is Not the Final Form
-
-This isn’t a “maxed-out” Vim setup.
-
-It’s a foundation.
-
-A clean starting point.
-
-Something you can understand, modify, and grow without fear.
-
----
-
-If you’re tired of complexity…
-
-If you just want Vim to feel good again…
-
-MVrc might be your reset button.
