@@ -191,6 +191,54 @@ Select text in visual mode, then:
 
 ---
 
+### 🤖 Claude Code Integration (Ollama)
+
+Launch Claude Code through Ollama and work with AI directly from Vim's built-in terminal.  
+
+No external Vim plugins required. Keep your editor and AI-assisted development workflow in one place.  
+
+#### ① Launch Claude Code
+
+In Normal mode, press:
+
+```
+\a
+```
+
+Or run:
+
+```
+:Claude
+```
+
+A terminal opens at the bottom of the Vim window, and Claude Code starts.  
+
+#### ② Develop with AI
+
+Once Claude Code starts, you can give it instructions in natural language.
+
+For example:
+
+```
+Explore this project's structure
+and suggest areas for improvement.
+```
+
+Claude Code can help you explore your codebase, analyze code, and edit files.  
+
+#### Requirements
+
+- Vim 9.x with terminal support
+- Ollama
+- Claude Code
+- Ollama and Claude Code integration configured
+
+> Note: MVrc handles launching Claude Code. Code analysis and editing are performed by Claude Code itself.  
+> Note: File edits and command execution are subject to Claude Code's permission settings.
+
+---
+
+
 ### 🪟 Window Management
 
 #### Split to the right
@@ -205,7 +253,7 @@ Select text in visual mode, then:
 \t
 ```
 
-Opens with 12 lines.
+Opens with 15 lines. (Claude Code : 20 lines)
 
 #### Save and close
 
