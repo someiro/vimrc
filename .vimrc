@@ -232,12 +232,60 @@ enddef
 
 
 # ==================================================
+# 7.5. Claude Code (Ollama)
+# ==================================================
+
+def g:OpenClaudeCode(use_git_root: bool = false)
+  if !executable('ollama')
+    echoerr 'MVrc: ollama command not found.'
+    return
+  endif
+
+  var root = ''
+
+  if use_git_root
+    var base = expand('%:p:h')
+
+    if empty(expand('%:p'))
+      base = getcwd()
+    endif
+
+    var result = systemlist(
+      'git -C ' .. shellescape(base) .. ' rev-parse --show-toplevel'
+    )
+
+    if v:shell_error != 0 || empty(result)
+      echoerr 'MVrc: Git project root not found.'
+      return
+    endif
+
+    root = result[0]
+  endif
+
+  botright new
+  resize 20
+
+  if !empty(root)
+    execute 'lcd ' .. fnameescape(root)
+  endif
+
+  terminal ++curwin ollama launch claude
+enddef
+
+# Launch Claude Code
+command! Claude call g:OpenClaudeCode(false)
+command! ClaudeRoot call g:OpenClaudeCode(true)
+
+nnoremap <leader>a <Cmd>Claude<CR>
+
+
+# ==================================================
 # 8. Utility Commands
 # ==================================================
 
 def g:OpenBottomTerminal()
   botright split
-  resize 12
+  resize 15
   terminal ++curwin
   echo "Terminal ready 🚀"
 enddef
